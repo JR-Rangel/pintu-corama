@@ -59,7 +59,7 @@ body {
   /* Logo y su imagen */
   .logo img {
     
-    height: 15rem;
+    height: 18rem;
     
     width: 35rem;;
     object-fit: unset; /* Mantén las proporciones sin deformar */
@@ -262,19 +262,21 @@ body {
   }
   
   /* Media query para pantallas muy pequeñas */
-  @media (max-width: 480px) {
-    .logo img {
-      width: 100%; /* Ocupa todo el ancho disponible */
-      max-height: 50vh; /* Limita la altura al 50% de la vista */
-    }
-  
-    .animated-text,
-    .prospero-año-nuevo,
-    .paz {
-      font-size: 0.8rem; /* Texto más pequeño pero legible */
-      padding: 0 10px; /* Añade espacio alrededor para evitar que se corte */
-    }
+ 
+@media (max-width: 480px) {
+  .logo img {
+    width: 100%;
+    max-height: 50vh;
   }
+
+  .animated-text,
+  .prospero-año-nuevo,
+  .paz {
+    font-size: clamp(1.15rem, 5vw, 1.55rem);
+    line-height: 1.35;
+    padding: 0 10px;
+  }
+}
   
   
    /* Animación de explosión */
