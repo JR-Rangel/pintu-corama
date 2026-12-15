@@ -27,7 +27,7 @@ function createFirework() {
   }
   
 
-  document.body.appendChild(firework);
+  document.body.appendChild(firework); 
 
   // Eliminar el fuego artificial después de la animación
   setTimeout(() => firework.remove(), 3000);

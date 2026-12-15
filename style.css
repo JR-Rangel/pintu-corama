@@ -91,12 +91,19 @@ body {
     }
   }
   
-  /* Textos festivos */
-  .texto-festivo {
-    text-align: center;
-    margin: auto;
-  }
   
+/* Textos festivos */
+.texto-festivo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 38vh;
+  margin: 12px auto 0;
+}
+
+
   .animated-text {
     font-family: 'Times New Roman', Times, serif;
     font-size: 2.5rem;
@@ -247,37 +254,44 @@ body {
     }
   }
   
-  /* Media query para pantallas pequeñas (celulares) */
-  @media (max-width: 768px) {
-    .logo img {
-      width: 64%; /* Ocupa casi todo el ancho */
-      max-height: 50vh; /* Limita la altura al 60% de la vista */
-    }
-  
-    .animated-text,
-    .prospero-año-nuevo,
-    .paz {
-      font-size: 0.9rem; /* Ajusta el tamaño del texto para móviles */
-    }
+/* Presentación adaptable para teléfonos */
+@media (max-width: 768px) {
+
+  .logo h1 {
+    font-size: 1.5rem;
+    margin: 0;
   }
-  
-  /* Media query para pantallas muy pequeñas */
- 
-@media (max-width: 480px) {
+
   .logo img {
-    width: 100%;
-    max-height: 50vh;
+    width: 88%;
+    height: auto;
+    max-height: 32vh;
+    object-fit: contain;
+    margin: 6px auto;
   }
+
+  
 
   .animated-text,
   .prospero-año-nuevo,
   .paz {
-    font-size: clamp(1.15rem, 5vw, 1.55rem);
-    line-height: 1.35;
+    font-size: clamp(1rem, 4vw, 1.35rem);
+    line-height: 1.25;
+    margin: 8px 0;
     padding: 0 10px;
   }
 }
-  
+/* Mantener el movimiento sin desplazar demasiado el logo */
+  @keyframes moveLogo {
+    0%, 100% {
+      transform: translateX(-15px);
+    }
+
+    50% {
+      transform: translateX(15px);
+    }
+  }
+
   
    /* Animación de explosión */
    @keyframes explode {
@@ -396,3 +410,42 @@ body {
       opacity: 0;
     }
   }
+
+  
+/* Presentación exclusiva para escritorio */
+@media (min-width: 1025px) {
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo {
+    width: 100%;
+    text-align: center;
+  }
+
+  .logo h1 {
+    font-size: 2rem;
+    margin: 0 0 12px;
+  }
+
+  .logo img {
+    width: min(42vw, 520px);
+    height: auto;
+    max-height: 38vh;
+    object-fit: contain;
+  }
+
+ 
+
+  .animated-text,
+  .prospero-año-nuevo,
+  .paz {
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+    line-height: 1.25;
+    margin: 10px 0;
+    padding: 0 20px;
+  }
+}
